@@ -62,6 +62,26 @@
   .contact dt{font-size:12.5px;color:var(--muted)}
   .contact dd{margin:0;font-size:16px;font-weight:600;word-break:break-all}
   .hint{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+  .pains{display:grid;gap:16px}
+  @media(min-width:760px){.pains{grid-template-columns:repeat(3,1fr)}}
+  .pain{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .pain .tag{display:inline-block;font-size:12px;color:#a8791f;background:#fdf5e3;
+    border-radius:999px;padding:3px 10px;margin-bottom:12px}
+  .pain h3{font-size:17px;margin:0 0 8px}
+  .pain p{margin:0;color:var(--muted);font-size:14.5px}
+  .pain p + p{margin-top:8px}
+  .features{display:grid;gap:16px}
+  @media(min-width:760px){.features{grid-template-columns:repeat(3,1fr)}}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+  .feature .num{font-weight:700;color:var(--accent);font-size:13px;letter-spacing:.08em}
+  .feature h3{font-size:17px;margin:6px 0 8px}
+  .feature p{margin:0;color:var(--muted);font-size:14.5px}
+  .feature ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+  .feature li{margin:4px 0}
+  .recruit{background:var(--accent);color:#fff;border-radius:22px;padding:40px 24px;text-align:center}
+  .recruit h2{color:#fff;margin:0 0 10px;font-size:clamp(22px,3.6vw,32px)}
+  .recruit p{color:#d7e5de;margin:0 auto 22px;max-width:34em}
+  .recruit .btn.primary{background:#fff;color:var(--accent);border-color:#fff}
   .cta-box{background:var(--accent);color:#fff;border-radius:22px;padding:36px 24px;text-align:center}
   .cta-box h2{color:#fff;margin-bottom:8px}
   .cta-box p{color:#d7e5de;margin:0 auto 20px;max-width:34em}
@@ -133,6 +153,66 @@
 
   <section>
     <div class="wrap">
+      <h2>这个项目要解决的痛点</h2>
+      <p class="sub">下面三条是假设，不是调查结论；证据强度写在仓库的立项文档里。</p>
+      <div class="pains">
+        <div class="pain">
+          <span class="tag">假设 · 待验证</span>
+          <h3>需求提了，查不到进度</h3>
+          <p>商家在对接群里提需求，谁提过、提到哪一步，事后没人翻得出来。</p>
+          <p>同一个需求被重复提，对接人反复解释，交付对不上原话。</p>
+        </div>
+        <div class="pain">
+          <span class="tag">假设 · 待验证</span>
+          <h3>优先级靠谁喊得响</h3>
+          <p>没有统一打分口径，先做谁取决于谁催得急。</p>
+          <p>做完的功能不痛不痒，真正卡住成交的问题还在排队。</p>
+        </div>
+        <div class="pain">
+          <span class="tag">假设 · 待验证</span>
+          <h3>上线后说不清算不算做成</h3>
+          <p>需求没写验收条件，上线后各方对「完成」的理解不同。</p>
+          <p>返工、扯皮，下一轮又从零讨论。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>功能模块</h2>
+      <p class="sub">这些是已经写进仓库的能力与边界，不是路线图上的空头承诺。</p>
+      <div class="features">
+        <div class="feature">
+          <p class="num">01</p>
+          <h3>提案台账（CBP）</h3>
+          <p>一个提案一个文件，字段固定，谁提的、到哪一步都能查。</p>
+          <ul><li>6 段结构：背景 / 用户与行为 / 验收条件 / 依据 / 优先级 / 依赖</li><li>缺字段由 scripts/cbp_lint.py 直接报错</li></ul>
+        </div>
+        <div class="feature">
+          <p class="num">02</p>
+          <h3>优先级口径</h3>
+          <p>按影响商家数、影响成交、合规强制三项各 1–3 分打分。</p>
+          <ul><li>分数与理由写进提案，任何人可复核</li><li>评审结论进入路线图，不只留在群里</li></ul>
+        </div>
+        <div class="feature">
+          <p class="num">03</p>
+          <h3>路线与决策台账</h3>
+          <p>Now / Next / Later 与人工决策点写在同一处。</p>
+          <ul><li>进入条件不满足就不进下一段</li><li>谁决定什么写在 docs/00-charter.md</li></ul>
+        </div>
+        <div class="feature">
+          <p class="num">04</p>
+          <h3>公开协作面</h3>
+          <p>Issue 三模板 + PR 模板 + CODEOWNERS，新人不问人也能开始。</p>
+          <ul><li>需求 / 缺陷 / 待补材料三类 Issue</li><li>PR 必填「验证证据」与「未覆盖范围」</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
       <h2>怎么加入</h2>
       <p class="sub">三步就能开始，不需要你先把整个仓库读完。</p>
       <ol class="steps">
@@ -174,9 +254,9 @@
 
   <section>
     <div class="wrap">
-      <div class="cta-box">
-        <h2>愿意一起把这件事做成吗</h2>
-        <p>不用先承诺什么，留个联系方式，或直接在仓库开一个 Issue，我们按流程推进。</p>
+      <div class="recruit">
+        <h2>诚邀各路小伙伴加入当前项目</h2>
+        <p>需要平台产品、后端、前端与服务商伙伴。不用先承诺什么：读一遍范围，提一个提案，或直接开 Issue 说你想做哪块。</p>
         <button class="btn primary" type="button" data-open-contact>留下联系方式</button>
       </div>
     </div>
