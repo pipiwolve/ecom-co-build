@@ -1,0 +1,39 @@
+{
+  "project": {
+    "name": "电商平台共建",
+    "repo": "https://github.com/pipiwolve/ecom-co-build",
+    "status": "立项草稿 · 招募共建方"
+  },
+  "hero": {"image": "hero-20261221211500.png"},
+  "copy": {
+    "welcome": "一起把电商平台建起来",
+    "subtitle": "提案、评审、路线、验收都在一个公开仓库里，不再靠群聊催进度。",
+    "boundary": "边界先说清：当前为立项阶段，没有平台实现，加入理由为假设（样本 0，未做真实访谈）。",
+    "values_sub": "下面是我们的判断，不是调查结论；证据强度写在仓库 docs/00-charter.md 的证据表里。"
+  },
+  "values": [
+    {"title": "需求有台账", "body": "一个提案一个文件，谁提的、到哪一步、为什么先做，都查得到。"},
+    {"title": "优先级有口径", "body": "按影响商家数、影响成交、合规强制三项打分，分数与理由写进提案里。"},
+    {"title": "做完能核对", "body": "动工前先写可观察的验收条件，上线后照着勾，不靠感觉。"}
+  ],
+  "steps": [
+    {"title": "读范围", "body": "先看立项文档：做什么、不做什么、谁决定。", "link": "https://github.com/pipiwolve/ecom-co-build/blob/main/docs/00-charter.md"},
+    {"title": "提提案", "body": "按模板写 6 段，缺字段会被 scripts/cbp_lint.py 直接报出来。", "link": "https://github.com/pipiwolve/ecom-co-build/blob/main/docs/03-prd/cbp-template.md"},
+    {"title": "走 PR", "body": "分支 + PR，按模板填验证证据与未覆盖范围。", "link": "https://github.com/pipiwolve/ecom-co-build/blob/main/.github/PULL_REQUEST_TEMPLATE.md"}
+  ],
+  "contact": {
+    "wechat": "",
+    "email": "",
+    "qr_image": "",
+    "qr_note": "扫码进共建群（待替换为真实二维码）",
+    "note": "微信号与邮箱仍为「待填写」；二维码位未放图时不会扫码成功——两项都由发起人在发布前替换。"
+  },
+  "endpoint": "",
+  "theme": {"accent": "#1b5e4e", "bg": "#f7f5ef"},
+  "today": "2026-12-21",
+  "footer": {
+    "draft": "本页为草稿，尚未指定审核人；对外发布前需确认文案与二维码。",
+    "data": "背景主视觉由生图模型生成，不含文字；加入理由为假设，未做真实访谈（样本 0）。",
+    "privacy": "表单只收称呼、联系方式与备注，仅用于联系你，30 天内未回复即删除。"
+  }
+}
