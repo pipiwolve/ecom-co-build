@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电商平台共建 · 需求不再散在群里</title>
+<meta name="description" content="电商平台共建：提案、评审、路线、验收都在一个公开仓库里。当前为立项草稿，痛点均为假设，未做真实访谈。">
+<style>
+  :root{
+    --bg:#f7f5ef; --ink:#14201c; --muted:#5e6d67; --line:#e3dfd4;
+    --accent:#1b5e4e; --accent-soft:#e7efe9; --card:#ffffff; --warn:#a8791f;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .nav{position:sticky;top:0;z-index:10;background:rgba(247,245,239,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+  .brand{font-weight:700;letter-spacing:.02em}
+  .brand span{color:var(--accent)}
+  .nav .spacer{flex:1}
+  .nav a.ghost{color:var(--muted);font-size:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:999px;padding:12px 22px;font-size:15px;font-weight:600;
+    border:1px solid var(--accent);cursor:pointer;transition:.18s ease}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:#154c3f}
+  .btn.secondary{background:transparent;color:var(--accent)}
+  .btn.secondary:hover{background:var(--accent-soft)}
+  .btn.small{padding:9px 16px;font-size:14px}
+  .hero{padding:56px 0 24px}
+  .hero .grid{display:grid;gap:36px;align-items:start}
+  @media(min-width:900px){
+    .hero .grid{grid-template-columns:1.05fr .95fr;gap:48px}
+    .hero{padding:72px 0 32px}
+  }
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:6px 12px}
+  h1{font-size:clamp(30px,6vw,52px);line-height:1.2;letter-spacing:-.01em;margin:18px 0 14px}
+  .lede{font-size:clamp(16px,2.2vw,19px);color:var(--muted);margin:0 0 22px;max-width:34em}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+  .boundary{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);
+    padding:8px 0 8px 12px;margin:0}
+  figure{margin:0}
+  figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:18px;
+    background:#fff;box-shadow:0 10px 30px rgba(20,32,28,.08)}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+  section{padding:56px 0}
+  section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 28px;max-width:42em}
+  .cards{display:grid;gap:16px}
+  @media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card .tag{display:inline-block;font-size:12px;color:var(--warn);background:#fdf5e3;
+    border-radius:999px;padding:3px 10px;margin-bottom:12px}
+  .card h3{font-size:17px;margin:0 0 8px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .card p + p{margin-top:8px}
+  .note{font-size:13px;color:var(--muted);margin-top:18px}
+  .cap{display:grid;gap:16px}
+  @media(min-width:760px){.cap{grid-template-columns:repeat(3,1fr)}}
+  .cap .card{background:var(--bg)}
+  .cap .card .num{font-weight:700;color:var(--accent);font-size:13px;letter-spacing:.08em}
+  .evid{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .chip{font-size:13px;background:var(--accent-soft);color:var(--accent);
+    border:1px solid #d3e2d8;border-radius:999px;padding:7px 13px}
+  .stats{display:grid;gap:16px;margin-top:6px}
+  @media(min-width:760px){.stats{grid-template-columns:repeat(3,1fr)}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .stat b{display:block;font-size:30px;line-height:1.1}
+  .stat span{font-size:13.5px;color:var(--muted)}
+  .cta-box{background:var(--accent);color:#fff;border-radius:22px;padding:36px 24px;text-align:center}
+  .cta-box h2{color:#fff;margin-bottom:8px}
+  .cta-box p{color:#d7e5de;margin:0 auto 22px;max-width:32em}
+  .cta-box .btn.primary{background:#fff;color:var(--accent);border-color:#fff}
+  .cta-box .btn.primary:hover{background:#eef4f0}
+  footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:13px;color:var(--muted)}
+  footer p{margin:0 0 8px}
+  dialog#contact-dialog{border:0;border-radius:18px;padding:0;width:min(440px,92vw);
+    box-shadow:0 24px 60px rgba(0,0,0,.22)}
+  dialog::backdrop{background:rgba(20,32,28,.45)}
+  dialog form{padding:24px}
+  dialog h2{font-size:20px;margin:0 0 6px}
+  .hint{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:13px;margin-bottom:5px;font-weight:600}
+  .field input,.field textarea{width:100%;padding:10px 12px;font-size:15px;
+    border:1px solid #d5d2c7;border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+  .field textarea{resize:vertical}
+  .field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  #form-status{font-size:13px;min-height:20px;color:var(--accent);margin:6px 0 12px}
+  #form-status.error{color:#a12d1f}
+  .modal-actions{display:flex;gap:10px;justify-content:flex-end}
+  .qr-slot{border:1px dashed #cfcabc;border-radius:12px;padding:14px;text-align:center;
+    font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand">电商平台共建 <span>· ecom-co-build</span></div>
+    <div class="spacer"></div>
+    <a class="ghost" href="https://github.com/pipiwolve/ecom-co-build" rel="noopener">仓库</a>
+    <button class="btn primary small" type="button" data-open-contact>参与共建</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow">立项草稿 · 公开共建中</p>
+        <h1>需求不再散在群里</h1>
+        <p class="lede">电商平台的功能诉求，通常散在群聊、私聊和招商会上。这个仓库把它们收成提案：字段固定、可被脚本校验，优先级用同一套口径，动工前先写清验收条件。</p>
+        <div class="actions">
+          <button class="btn primary" type="button" data-open-contact>留下联系方式</button>
+          <a class="btn secondary" href="https://github.com/pipiwolve/ecom-co-build" rel="noopener">看仓库与提案模板</a>
+        </div>
+        <p class="boundary"><strong>边界先说清：</strong>当前为立项阶段——没有平台实现，没有真实提案，痛点均为假设（样本 0，未做真实访谈）。这里展示的是共建流程本身。</p>
+      </div>
+      <figure>
+        <img src="poster-20261221.svg" alt="项目海报（SVG 版）：主标题「需求不再散在群里」，三张卡片分别说明提案字段固定、优先级统一口径、动工前先写验收条件；底部标注草稿与演示数据">
+        <figcaption>海报草稿 · 未指定审核人，暂不对外分发</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>三件容易卡住的事</h2>
+      <p class="sub">下面三条是<strong>假设</strong>，不是调查结论：来自团队经验与公开讨论的归纳，尚未做访谈。</p>
+      <div class="cards">
+        <div class="card">
+          <span class="tag">假设 · 待验证</span>
+          <h3>需求提了，查不到进度</h3>
+          <p>现象：商家在对接群里提需求，谁提过、提到哪一步，事后没人能翻出来。</p>
+          <p>后果：同一个需求被重复提，对接人反复解释，交付结果对不上原话。</p>
+        </div>
+        <div class="card">
+          <span class="tag">假设 · 待验证</span>
+          <h3>优先级靠谁喊得响</h3>
+          <p>现象：没有统一打分口径，先做谁取决于谁催得急。</p>
+          <p>后果：做完的功能不痛不痒，真正卡住成交的问题还在排队。</p>
+        </div>
+        <div class="card">
+          <span class="tag">假设 · 待验证</span>
+          <h3>上线后说不清算不算做成</h3>
+          <p>现象：需求没写验收条件，上线后各方对「完成」的理解不同。</p>
+          <p>后果：返工、扯皮，下一轮又从零讨论。</p>
+        </div>
+      </div>
+      <p class="note">样本来源：团队经验归纳 + 公开讨论整理，未做真实用户访谈（样本 0）。访谈启动后会替换为本页的数据与日期。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>这个仓库给了什么</h2>
+      <p class="sub">不是又一个需求池，而是把「怎么定、怎么评、怎么算做完」写成可以被检查的规则。</p>
+      <div class="cap">
+        <div class="card">
+          <p class="num">01</p>
+          <h3>提案字段固定</h3>
+          <p>一个提案一个文件，固定 6 段：背景、用户与行为、验收条件、依据、优先级、依赖与待澄清。缺一段，<code>scripts/cbp_lint.py</code> 直接报出来。</p>
+        </div>
+        <div class="card">
+          <p class="num">02</p>
+          <h3>优先级有口径</h3>
+          <p>按「影响商家数 / 影响成交 / 合规强制」三项各 1–3 分，分数与理由都写在提案里，谁都能复核。</p>
+        </div>
+        <div class="card">
+          <p class="num">03</p>
+          <h3>动工前先写验收</h3>
+          <p>验收条件必须是可观察、可核对的一条条，不写「优化体验」。做完照着勾，不靠感觉。</p>
+        </div>
+      </div>
+      <div class="evid">
+        <span class="chip">6 项单元测试通过（标准库 unittest）</span>
+        <span class="chip">示例提案通过字段校验</span>
+        <span class="chip">Issue 三模板 + PR 模板已就位</span>
+        <span class="chip">决策点清单写明「谁决定什么」</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>现在到哪一步了</h2>
+      <p class="sub">按仓库里的真实状态写，不写「即将上线」。</p>
+      <div class="stats">
+        <div class="stat"><b>6</b><span>项单元测试，全部通过</span></div>
+        <div class="stat"><b>0</b><span>个真实提案（示例提案仅用于演示）</span></div>
+        <div class="stat"><b>0</b><span>次真实访谈，痛点均为假设</span></div>
+      </div>
+      <p class="note">下一步取决于首批共建方是否愿意提交提案——这件事写在仓库 <code>docs/04-roadmap.md</code> 的 Now 段，进入条件未满足就不往下走。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>愿意一起把流程试起来吗</h2>
+        <p>如果你是平台方的产品或研发、想接平台能力的服务商，或愿意参与的开发者，留个联系方式；也可以直接在仓库开一个「待补材料」Issue。</p>
+        <button class="btn primary" type="button" data-open-contact>留下联系方式</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>草稿声明：</strong>本页为立项草稿，尚未指定审核人；文案中的痛点、用户假设均未经真实访谈验证。</p>
+    <p><strong>数据说明：</strong>示例提案为演示数据，不计入任何指标；测试数与文件数以仓库当前提交为准（更新于 2026-12-21）。</p>
+    <p><strong>隐私说明：</strong>表单只收称呼、联系方式与备注，仅用于联系你，不用于营销推送，30 天内未回复即删除。当前未接通后端，提交为演示模式。</p>
+  </div>
+</footer>
+
+<dialog id="contact-dialog" aria-labelledby="contact-title">
+  <form id="contact-form" novalidate>
+    <h2 id="contact-title">留下联系方式</h2>
+    <p class="hint">仅用于联系你，不用于营销推送；30 天内未回复即删除。</p>
+    <div class="field">
+      <label for="f-name">称呼</label>
+      <input id="f-name" name="name" required maxlength="40" autocomplete="name" placeholder="怎么称呼你">
+    </div>
+    <div class="field">
+      <label for="f-contact">邮箱或微信</label>
+      <input id="f-contact" name="contact" required maxlength="80" placeholder="邮箱 / 微信号">
+    </div>
+    <div class="field">
+      <label for="f-note">想了解什么（选填）</label>
+      <textarea id="f-note" name="note" rows="3" maxlength="300" placeholder="例如：我们是区域平台，想试提案流程"></textarea>
+    </div>
+    <div class="qr-slot">二维码位（后续替换为真实二维码）</div>
+    <p id="form-status" role="status" aria-live="polite"></p>
+    <div class="modal-actions">
+      <button class="btn secondary small" type="button" data-close>取消</button>
+      <button class="btn primary small" type="submit">提交</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  var ENDPOINT = "__CONTACT_ENDPOINT__";  // 未配置时保持占位，走演示模式
+  var dialog = document.getElementById("contact-dialog");
+  var form = document.getElementById("contact-form");
+  var status = document.getElementById("form-status");
+  var openers = document.querySelectorAll("[data-open-contact]");
+
+  function openDialog(){
+    dialog.showModal();
+    var first = form.querySelector("input");
+    if (first) first.focus();
+  }
+  openers.forEach(function(b){ b.addEventListener("click", openDialog); });
+  dialog.addEventListener("click", function(e){ if (e.target === dialog) dialog.close(); });
+  form.querySelector("[data-close]").addEventListener("click", function(){ dialog.close(); });
+
+  function setStatus(msg, isError){
+    status.textContent = msg;
+    status.className = isError ? "error" : "";
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var data = {
+      name: form.elements.name.value.trim(),
+      contact: form.elements.contact.value.trim(),
+      note: form.elements.note.value.trim()
+    };
+    if (!data.name || !data.contact){ setStatus("称呼和联系方式必填", true); return; }
+
+    if (!ENDPOINT || ENDPOINT.indexOf("__") === 0){
+      setStatus("演示模式：后端未接通，本次不会真的提交。", false);
+      return;
+    }
+    setStatus("提交中…", false);
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: data.name, contact: data.contact, note: data.note,
+        page: location.href, ts: new Date().toISOString()
+      })
+    }).then(function(res){
+      if (!res.ok) throw new Error(res.status);
+      setStatus("已收到，我们会尽快联系你。", false);
+      form.reset();
+    }).catch(function(){
+      setStatus("提交失败，请稍后重试，或在仓库开 Issue 联系我们。", true);
+    });
+  });
+</script>
+</body>
+</html>
