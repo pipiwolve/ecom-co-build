@@ -1,17 +1,17 @@
 # 变更记录
 
-## [未发布] 2026-12-21
+格式参考 Keep a Changelog；版本号遵循语义化版本。
 
-### 变更
-- 阶段 4 发布物料改用生图：`docs/07-launch/hero-20261221211500.png`（baidu-image-gen 出品）+ 加入页 `index.html` + 海报 `poster-20261221-v2.png`
-- 新增 `docs/07-launch/join-page.json`（加入页配置：欢迎语、3 条加入理由、3 步参与、联系方式与二维码位）
-- 移除本地绘制占位海报 `poster-20261221.svg`
+## [Unreleased]
 
-### 新增
-- 项目底座：README、`docs/00-charter.md`、路线图、指标字典、Issue/PR 模板、CODEOWNERS
-- 提案模板 `docs/03-prd/cbp-template.md` 与示例提案（演示数据）
-- 提案字段校验脚本 `scripts/cbp_lint.py` 与 6 项单元测试
-- `docs/07-launch/`：海报简报、海报草稿、单文件 HTML 落地页
+### Added
+- 项目底座：目录约定、Issue/PR 模板、CODEOWNERS、路线图与指标骨架
+- 立项文档 `docs/00-charter.md`：范围、非目标、用户假设、指标口径、证据表、风险与人工决策点
+- 加入页 `docs/07-launch/index.html` 与配置 `docs/07-launch/join-page.json`（痛点 / 功能模块 / 三步加入 / 联系方式与二维码位 / 留资弹窗 / 底部招募）
+- 生图简报 `docs/07-launch/poster-brief.md` 与主视觉 `docs/07-launch/cover-web.jpg`（需人工上传二进制）
+- `docs/index.html` 跳转页，供 GitHub Pages 指向 `docs/07-launch/`
 
-### 说明
-- 平台实现尚未开始；痛点与用户假设未经真实访谈（样本 0），标「假设 / 待验证」
+### Changed
+- README 首屏改为可评审版本：写清现状（只有底座与规则）、边界与证据强度
+
+### Fixed

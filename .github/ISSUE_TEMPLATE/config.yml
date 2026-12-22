@@ -1,8 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 先读立项与范围
-    url: https://github.com/pipiwolve/ecom-co-build/blob/main/docs/00-charter.md
-    about: 提需求前先确认范围与非目标，避免提了做不了的事
-  - name: 提案模板（CBP）
-    url: https://github.com/pipiwolve/ecom-co-build/blob/main/docs/03-prd/cbp-template.md
-    about: 想直接提交提案文件时，从这里复制结构
+  - name: 先看看立项与范围
+    url: ./docs/00-charter.md
+    about: 提交前请先确认这件事是否在范围内
