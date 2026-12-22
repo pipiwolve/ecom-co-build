@@ -4,56 +4,125 @@
     "repo": "https://github.com/pipiwolve/ecom-co-build",
     "status": "立项草稿 · 招募共建方"
   },
-  "hero": {"image": "hero-20261221211500.png"},
+  "hero": {
+    "image": "cover-web.jpg"
+  },
+  "image": {
+    "prompt": "俯视视角的电商运营工作台：木质桌面上一台打开的笔记本电脑，屏幕上只有数据看板与图表的抽象轮廓；旁边放着封好的快递纸箱、手持扫码枪、贴好面单的包裹；背景是两三格深色货架，格子里摆着被包裹的日用商品；两三只手正指着同一份界面，体现多人协作。柔和晨光从左上方照入，浅景深，克制的商业摄影风格，深绿与米白配色，画面上方与右侧留出大片干净留白用于叠字。不要出现任何文字、字母、数字、水印、Logo、二维码、人脸正面特写。",
+    "resolution": "auto",
+    "aspect_ratio": "1440x1920"
+  },
   "copy": {
-    "welcome": "一起把电商平台建起来",
-    "subtitle": "提案、评审、路线、验收都在一个公开仓库里，不再靠群聊催进度。",
-    "boundary": "边界先说清：当前为立项阶段，没有平台实现，加入理由为假设（样本 0，未做真实访谈）。",
-    "values_sub": "下面是我们的判断，不是调查结论；证据强度写在仓库 docs/00-charter.md 的证据表里。"
+    "welcome": "一起把电商平台建出来",
+    "subtitle": "让商家、服务商与开发者共同把平台功能建出来",
+    "boundary": "边界：当前为立项阶段，只有底座与协作规则，没有业务代码；页面里的痛点与加入理由都是假设，未做真实访谈（样本 0），依据见仓库 docs/00-charter.md。",
+    "values_sub": "下面是我们的判断，不是调查结论；每条判断的证据强度写在仓库的立项文档 §4 与 §6。"
   },
   "values": [
-    {"title": "需求有台账", "body": "一个提案一个文件，谁提的、到哪一步、为什么先做，都查得到。"},
-    {"title": "优先级有口径", "body": "按影响商家数、影响成交、合规强制三项打分，分数与理由写进提案里。"},
-    {"title": "做完能核对", "body": "动工前先写可观察的验收条件，上线后照着勾，不靠感觉。"}
+    {
+      "title": "你在建自己的工具",
+      "body": "商家提的改动进 Issue、进路线图，一年后还能翻到，不随群消息沉底。"
+    },
+    {
+      "title": "少开会，对着文档说",
+      "body": "范围与非目标写在 charter 里，争议先看文档，再决定要不要开会。"
+    },
+    {
+      "title": "留下可查的协作记录",
+      "body": "每个 PR 都要填验证证据与未覆盖范围，公开可查（对求职作品集的价值为假设，未验证）。"
+    }
   ],
+  "pains": [
+    {
+      "tag": "假设 · 待验证",
+      "title": "需求散在群聊与工单里",
+      "body": "商家在群里提、服务商在对接会上提、开发在自己的待办里记，没有一张完整清单。",
+      "consequence": "同一个问题被反复提、反复解释，最后没人记得做过没做。"
+    },
+    {
+      "tag": "假设 · 待验证",
+      "title": "优先级靠嗓门",
+      "body": "谁催得急、谁关系近，改动就先做。",
+      "consequence": "不吵但重要的事——对账口径、库存一致性——长期欠账。"
+    },
+    {
+      "tag": "假设 · 待验证",
+      "title": "做完没有验收口径",
+      "body": "上线时只说「做完了」，没人能回答原来那个问题还在不在。",
+      "consequence": "返工与扯皮，共建方拿不到可追溯的交付记录。"
+    }
+  ],
+  "features": [
+    {
+      "title": "提案台账",
+      "body": "三套 Issue 模板，把需求、缺陷、缺材料分开收，必填字段固定。",
+      "items": [
+        ".github/ISSUE_TEMPLATE/01-requirement.md ｜ 必填：场景、影响、验收口径",
+        ".github/ISSUE_TEMPLATE/03-needs-material.md ｜ 缺数据不硬做，先挂缺材料"
+      ]
+    },
+    {
+      "title": "优先级口径",
+      "body": "路线图只写取舍与依据，不承诺日期。",
+      "items": [
+        "docs/04-roadmap.md ｜ Now / Next / Later 三段",
+        "进入 Now 需公开写理由，且最多 3 项"
+      ]
+    },
+    {
+      "title": "决策与证据台账",
+      "body": "范围、非目标、证据强度、人工决策点集中在一处，改了就记。",
+      "items": [
+        "docs/00-charter.md §6 ｜ 每条结论带来源、日期、核验状态",
+        "docs/00-charter.md §8 ｜ 决策点标明谁决定、当前状态"
+      ]
+    },
+    {
+      "title": "公开协作面",
+      "body": "PR 模板与 CODEOWNERS 让评审责任明确。",
+      "items": [
+        ".github/PULL_REQUEST_TEMPLATE.md ｜ 验证证据、未覆盖范围两栏必填",
+        ".github/CODEOWNERS ｜ 评审人"
+      ]
+    }
+  ],
+  "recruit": {
+    "title": "诚邀各路小伙伴加入当前项目",
+    "text": "需要三类人：① 写提案的产品/运营——把商家的一句话翻译成可验收的 Issue；② 做实现的前端与后端——现在没有代码，第一批是提案校验脚本与骨架；③ 提供真实场景的商家代表与测试——给场景、给数据、帮验收。参与方式：从 good first issue 开始，或直接开一个 Issue 说清你能提供什么。不承诺：日期、报酬、你的提案一定进入 Now。"
+  },
   "steps": [
-    {"title": "读范围", "body": "先看立项文档：做什么、不做什么、谁决定。", "link": "https://github.com/pipiwolve/ecom-co-build/blob/main/docs/00-charter.md"},
-    {"title": "提提案", "body": "按模板写 6 段，缺字段会被 scripts/cbp_lint.py 直接报出来。", "link": "https://github.com/pipiwolve/ecom-co-build/blob/main/docs/03-prd/cbp-template.md"},
-    {"title": "走 PR", "body": "分支 + PR，按模板填验证证据与未覆盖范围。", "link": "https://github.com/pipiwolve/ecom-co-build/blob/main/.github/PULL_REQUEST_TEMPLATE.md"}
+    {
+      "title": "读范围",
+      "body": "先看 docs/00-charter.md：做什么、不做什么、谁决定。",
+      "link": "https://github.com/pipiwolve/ecom-co-build/blob/main/docs/00-charter.md"
+    },
+    {
+      "title": "提提案 / 领任务",
+      "body": "按三套 Issue 模板提，缺数据也能提；第一次参与挑 good first issue。",
+      "link": "https://github.com/pipiwolve/ecom-co-build/issues"
+    },
+    {
+      "title": "走 PR",
+      "body": "分支 + PR，按模板填验证证据与未覆盖范围，CODEOWNERS 指定评审人。",
+      "link": "https://github.com/pipiwolve/ecom-co-build/blob/main/.github/PULL_REQUEST_TEMPLATE.md"
+    }
   ],
   "contact": {
     "wechat": "",
     "email": "",
     "qr_image": "",
-    "qr_note": "扫码进共建群（待替换为真实二维码）",
-    "note": "微信号与邮箱仍为「待填写」；二维码位未放图时不会扫码成功——两项都由发起人在发布前替换。"
+    "qr_note": "扫码加入共建群（二维码待替换）",
+    "note": ""
   },
   "endpoint": "",
-  "theme": {"accent": "#1b5e4e", "bg": "#f7f5ef"},
-  "today": "2026-12-21",
+  "theme": {
+    "accent": "#1b5e4e",
+    "bg": "#f7f5ef"
+  },
+  "today": "2026-12-22",
   "footer": {
-    "draft": "本页为草稿，尚未指定审核人；对外发布前需确认文案与二维码。",
-    "data": "背景主视觉由生图模型生成，不含文字；加入理由为假设，未做真实访谈（样本 0）。",
-    "privacy": "表单只收称呼、联系方式与备注，仅用于联系你，30 天内未回复即删除。"
-  },
-  "image": {
-    "prompt": "一张电商平台主题视觉：画面右侧是一组干净微立体风格的电商元素——手机上的店铺页面、纸箱包裹、悬浮的数据卡片与货架上的商品；两位人物以侧身剪影呈现协作姿态，一人指向屏幕，一人抱着纸箱；左侧与上方留出大片平整的米白色留白。风格：干净微立体3D渲染，柔和光线；主色深绿点缀，中性底色米白；构图偏向右下。画面中不要出现任何文字、字母、数字、水印、Logo、二维码、人脸五官与品牌商标。",
-    "resolution": "auto",
-    "aspect_ratio": "1440x1920"
-  },
-  "pains": [
-    {"tag": "假设 · 待验证", "title": "需求提了，查不到进度", "body": "商家在对接群里提需求，谁提过、提到哪一步，事后没人翻得出来。", "consequence": "同一个需求被重复提，对接人反复解释，交付对不上原话。"},
-    {"tag": "假设 · 待验证", "title": "优先级靠谁喊得响", "body": "没有统一打分口径，先做谁取决于谁催得急。", "consequence": "做完的功能不痛不痒，真正卡住成交的问题还在排队。"},
-    {"tag": "假设 · 待验证", "title": "上线后说不清算不算做成", "body": "需求没写验收条件，上线后各方对「完成」的理解不同。", "consequence": "返工、扯皮，下一轮又从零讨论。"}
-  ],
-  "features": [
-    {"title": "提案台账（CBP）", "body": "一个提案一个文件，字段固定，谁提的、到哪一步都能查。", "items": ["6 段结构：背景 / 用户与行为 / 验收条件 / 依据 / 优先级 / 依赖", "缺字段由 scripts/cbp_lint.py 直接报错"]},
-    {"title": "优先级口径", "body": "按影响商家数、影响成交、合规强制三项各 1–3 分打分。", "items": ["分数与理由写进提案，任何人可复核", "评审结论进入路线图，不只留在群里"]},
-    {"title": "路线与决策台账", "body": "Now / Next / Later 与人工决策点写在同一处。", "items": ["进入条件不满足就不进下一段", "谁决定什么写在 docs/00-charter.md"]},
-    {"title": "公开协作面", "body": "Issue 三模板 + PR 模板 + CODEOWNERS，新人不问人也能开始。", "items": ["需求 / 缺陷 / 待补材料三类 Issue", "PR 必填「验证证据」与「未覆盖范围」"]}
-  ],
-  "recruit": {
-    "title": "诚邀各路小伙伴加入当前项目",
-    "text": "需要平台产品、后端、前端与服务商伙伴。不用先承诺什么：读一遍范围，提一个提案，或直接开 Issue 说你想做哪块。"
+    "draft": "本页为草稿，范围与对外发布由仓库 docs/00-charter.md §8 的决策点确认。",
+    "data": "页面中的痛点与加入理由均为假设，未做真实访谈（样本 0）；以仓库当前提交为准。",
+    "privacy": "表单仅收称呼、联系方式与备注，仅用于联系你，30 天内未回复即删除。"
   }
 }
