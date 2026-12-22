@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>电商平台共建 · 一起把电商平台建起来</title>
-<meta name="description" content="提案、评审、路线、验收都在一个公开仓库里，不再靠群聊催进度。">
+<title>电商平台共建 · 一起把电商平台建出来</title>
+<meta name="description" content="让商家、服务商与开发者共同把平台功能建出来">
 <style>
   :root{--bg:#f7f5ef;--accent:#1b5e4e;--ink:#14201c;--muted:#5e6d67;--line:#e3dfd4;--card:#fff}
   *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -25,7 +25,7 @@
   .btn.secondary{background:transparent;color:var(--accent)}
   .btn.small{padding:9px 16px;font-size:14px}
   .hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:center;
-    background-color:var(--bg);background-image:url("hero-20261221211500.png");background-size:cover;background-position:center;overflow:hidden}
+    background-color:var(--bg);background-image:url("cover-web.jpg");background-size:cover;background-position:center;overflow:hidden}
   .hero::after{content:"";position:absolute;inset:0;
     background:linear-gradient(100deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.86) 42%,rgba(255,255,255,.28) 68%,rgba(255,255,255,.06) 100%)}
   .hero .inner{position:relative;z-index:1;padding:64px 0 56px;max-width:620px}
@@ -119,13 +119,13 @@
     <div class="wrap">
       <div class="inner">
         <p class="eyebrow">立项草稿 · 招募共建方</p>
-        <h1>一起把电商平台建起来</h1>
-        <p class="lede">提案、评审、路线、验收都在一个公开仓库里，不再靠群聊催进度。</p>
+        <h1>一起把电商平台建出来</h1>
+        <p class="lede">让商家、服务商与开发者共同把平台功能建出来</p>
         <div class="actions">
           <button class="btn primary" type="button" data-open-contact>留下联系方式</button>
           <a class="btn secondary" href="https://github.com/pipiwolve/ecom-co-build" rel="noopener">看仓库与参与方式</a>
         </div>
-        <p class="boundary">边界先说清：当前为立项阶段，没有平台实现，加入理由为假设（样本 0，未做真实访谈）。</p>
+        <p class="boundary">边界：当前为立项阶段，只有底座与协作规则，没有业务代码；页面里的痛点与加入理由都是假设，未做真实访谈（样本 0），依据见仓库 docs/00-charter.md。</p>
       </div>
     </div>
   </section>
@@ -133,19 +133,19 @@
   <section class="alt">
     <div class="wrap">
       <h2>为什么值得加入</h2>
-      <p class="sub">下面是我们的判断，不是调查结论；证据强度写在仓库 docs/00-charter.md 的证据表里。</p>
+      <p class="sub">下面是我们的判断，不是调查结论；每条判断的证据强度写在仓库的立项文档 §4 与 §6。</p>
       <div class="cards">
         <div class="card">
-          <h3>需求有台账</h3>
-          <p>一个提案一个文件，谁提的、到哪一步、为什么先做，都查得到。</p>
+          <h3>你在建自己的工具</h3>
+          <p>商家提的改动进 Issue、进路线图，一年后还能翻到，不随群消息沉底。</p>
         </div>
         <div class="card">
-          <h3>优先级有口径</h3>
-          <p>按影响商家数、影响成交、合规强制三项打分，分数与理由写进提案里。</p>
+          <h3>少开会，对着文档说</h3>
+          <p>范围与非目标写在 charter 里，争议先看文档，再决定要不要开会。</p>
         </div>
         <div class="card">
-          <h3>做完能核对</h3>
-          <p>动工前先写可观察的验收条件，上线后照着勾，不靠感觉。</p>
+          <h3>留下可查的协作记录</h3>
+          <p>每个 PR 都要填验证证据与未覆盖范围，公开可查（对求职作品集的价值为假设，未验证）。</p>
         </div>
       </div>
     </div>
@@ -158,21 +158,21 @@
       <div class="pains">
         <div class="pain">
           <span class="tag">假设 · 待验证</span>
-          <h3>需求提了，查不到进度</h3>
-          <p>商家在对接群里提需求，谁提过、提到哪一步，事后没人翻得出来。</p>
-          <p>同一个需求被重复提，对接人反复解释，交付对不上原话。</p>
+          <h3>需求散在群聊与工单里</h3>
+          <p>商家在群里提、服务商在对接会上提、开发在自己的待办里记，没有一张完整清单。</p>
+          <p>同一个问题被反复提、反复解释，最后没人记得做过没做。</p>
         </div>
         <div class="pain">
           <span class="tag">假设 · 待验证</span>
-          <h3>优先级靠谁喊得响</h3>
-          <p>没有统一打分口径，先做谁取决于谁催得急。</p>
-          <p>做完的功能不痛不痒，真正卡住成交的问题还在排队。</p>
+          <h3>优先级靠嗓门</h3>
+          <p>谁催得急、谁关系近，改动就先做。</p>
+          <p>不吵但重要的事——对账口径、库存一致性——长期欠账。</p>
         </div>
         <div class="pain">
           <span class="tag">假设 · 待验证</span>
-          <h3>上线后说不清算不算做成</h3>
-          <p>需求没写验收条件，上线后各方对「完成」的理解不同。</p>
-          <p>返工、扯皮，下一轮又从零讨论。</p>
+          <h3>做完没有验收口径</h3>
+          <p>上线时只说「做完了」，没人能回答原来那个问题还在不在。</p>
+          <p>返工与扯皮，共建方拿不到可追溯的交付记录。</p>
         </div>
       </div>
     </div>
@@ -185,27 +185,27 @@
       <div class="features">
         <div class="feature">
           <p class="num">01</p>
-          <h3>提案台账（CBP）</h3>
-          <p>一个提案一个文件，字段固定，谁提的、到哪一步都能查。</p>
-          <ul><li>6 段结构：背景 / 用户与行为 / 验收条件 / 依据 / 优先级 / 依赖</li><li>缺字段由 scripts/cbp_lint.py 直接报错</li></ul>
+          <h3>提案台账</h3>
+          <p>三套 Issue 模板，把需求、缺陷、缺材料分开收，必填字段固定。</p>
+          <ul><li>.github/ISSUE_TEMPLATE/01-requirement.md ｜ 必填：场景、影响、验收口径</li><li>.github/ISSUE_TEMPLATE/03-needs-material.md ｜ 缺数据不硬做，先挂缺材料</li></ul>
         </div>
         <div class="feature">
           <p class="num">02</p>
           <h3>优先级口径</h3>
-          <p>按影响商家数、影响成交、合规强制三项各 1–3 分打分。</p>
-          <ul><li>分数与理由写进提案，任何人可复核</li><li>评审结论进入路线图，不只留在群里</li></ul>
+          <p>路线图只写取舍与依据，不承诺日期。</p>
+          <ul><li>docs/04-roadmap.md ｜ Now / Next / Later 三段</li><li>进入 Now 需公开写理由，且最多 3 项</li></ul>
         </div>
         <div class="feature">
           <p class="num">03</p>
-          <h3>路线与决策台账</h3>
-          <p>Now / Next / Later 与人工决策点写在同一处。</p>
-          <ul><li>进入条件不满足就不进下一段</li><li>谁决定什么写在 docs/00-charter.md</li></ul>
+          <h3>决策与证据台账</h3>
+          <p>范围、非目标、证据强度、人工决策点集中在一处，改了就记。</p>
+          <ul><li>docs/00-charter.md §6 ｜ 每条结论带来源、日期、核验状态</li><li>docs/00-charter.md §8 ｜ 决策点标明谁决定、当前状态</li></ul>
         </div>
         <div class="feature">
           <p class="num">04</p>
           <h3>公开协作面</h3>
-          <p>Issue 三模板 + PR 模板 + CODEOWNERS，新人不问人也能开始。</p>
-          <ul><li>需求 / 缺陷 / 待补材料三类 Issue</li><li>PR 必填「验证证据」与「未覆盖范围」</li></ul>
+          <p>PR 模板与 CODEOWNERS 让评审责任明确。</p>
+          <ul><li>.github/PULL_REQUEST_TEMPLATE.md ｜ 验证证据、未覆盖范围两栏必填</li><li>.github/CODEOWNERS ｜ 评审人</li></ul>
         </div>
       </div>
     </div>
@@ -218,17 +218,17 @@
       <ol class="steps">
         <li>
           <h3>读范围</h3>
-          <p>先看立项文档：做什么、不做什么、谁决定。</p>
+          <p>先看 docs/00-charter.md：做什么、不做什么、谁决定。</p>
           <p><a href="https://github.com/pipiwolve/ecom-co-build/blob/main/docs/00-charter.md">去看看</a></p>
         </li>
         <li>
-          <h3>提提案</h3>
-          <p>按模板写 6 段，缺字段会被 scripts/cbp_lint.py 直接报出来。</p>
-          <p><a href="https://github.com/pipiwolve/ecom-co-build/blob/main/docs/03-prd/cbp-template.md">去看看</a></p>
+          <h3>提提案 / 领任务</h3>
+          <p>按三套 Issue 模板提，缺数据也能提；第一次参与挑 good first issue。</p>
+          <p><a href="https://github.com/pipiwolve/ecom-co-build/issues">去看看</a></p>
         </li>
         <li>
           <h3>走 PR</h3>
-          <p>分支 + PR，按模板填验证证据与未覆盖范围。</p>
+          <p>分支 + PR，按模板填验证证据与未覆盖范围，CODEOWNERS 指定评审人。</p>
           <p><a href="https://github.com/pipiwolve/ecom-co-build/blob/main/.github/PULL_REQUEST_TEMPLATE.md">去看看</a></p>
         </li>
       </ol>
@@ -246,7 +246,7 @@
             <dt>微信</dt><dd>待填写</dd>
             <dt>邮箱</dt><dd>待填写</dd>
           </dl>
-          <p class="hint">微信号与邮箱仍为「待填写」；二维码位未放图时不会扫码成功——两项都由发起人在发布前替换。</p>
+          <p class="hint">联系方式如仍为「待填写」，请在发布前替换；二维码位未放图时不会扫码成功。</p>
         </div>
       </div>
     </div>
@@ -256,7 +256,7 @@
     <div class="wrap">
       <div class="recruit">
         <h2>诚邀各路小伙伴加入当前项目</h2>
-        <p>需要平台产品、后端、前端与服务商伙伴。不用先承诺什么：读一遍范围，提一个提案，或直接开 Issue 说你想做哪块。</p>
+        <p>需要三类人：① 写提案的产品/运营——把商家的一句话翻译成可验收的 Issue；② 做实现的前端与后端——现在没有代码，第一批是提案校验脚本与骨架；③ 提供真实场景的商家代表与测试——给场景、给数据、帮验收。参与方式：从 good first issue 开始，或直接开一个 Issue 说清你能提供什么。不承诺：日期、报酬、你的提案一定进入 Now。</p>
         <button class="btn primary" type="button" data-open-contact>留下联系方式</button>
       </div>
     </div>
@@ -265,10 +265,10 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>草稿声明：</strong>本页为草稿，尚未指定审核人；对外发布前需确认文案与二维码。</p>
-    <p><strong>数据说明：</strong>背景主视觉由生图模型生成，不含文字；加入理由为假设，未做真实访谈（样本 0）。</p>
-    <p><strong>隐私说明：</strong>表单只收称呼、联系方式与备注，仅用于联系你，30 天内未回复即删除。</p>
-    <p>更新于 2026-12-21</p>
+    <p><strong>草稿声明：</strong>本页为草稿，范围与对外发布由仓库 docs/00-charter.md §8 的决策点确认。</p>
+    <p><strong>数据说明：</strong>页面中的痛点与加入理由均为假设，未做真实访谈（样本 0）；以仓库当前提交为准。</p>
+    <p><strong>隐私说明：</strong>表单仅收称呼、联系方式与备注，仅用于联系你，30 天内未回复即删除。</p>
+    <p>更新于 2026-12-22</p>
   </div>
 </footer>
 
